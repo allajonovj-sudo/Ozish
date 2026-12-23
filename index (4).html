@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<title>30 kunlik fitnes reja</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#111315;--card:#1c1f22;--line:#2b3035;--text:#f4f5f6;--mute:#8d949b;--acc:#5cc24a;--sport:#ff9f1c;--bad:#ff5c5c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.4 Inter,Roboto,system-ui,sans-serif;padding:16px 14px 96px;max-width:520px;margin:auto}
+h1{font-size:23px;margin-bottom:14px}h2{font-size:16px;margin-bottom:10px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px}
+input,select,button{font:inherit;color:var(--text);background:#262a2e;border:1px solid transparent;border-radius:12px;padding:11px;width:100%;min-width:0}
+input:focus,select:focus{outline:0;border-color:var(--acc)}
+button{cursor:pointer;font-weight:600}
+.main{background:var(--acc);color:#0c1a09}
+.row{display:flex;gap:8px;margin-top:8px}.row button{width:auto;flex:none}
+label{display:block;color:var(--mute);font-size:13px;margin:10px 0 4px}
+.mute{color:var(--mute);font-size:13px}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}.item>span:not(.pic){flex:1;min-width:0;overflow-wrap:anywhere}.item>b{color:var(--acc);white-space:nowrap}
+.item button{width:auto;padding:4px 11px}.item .main{border-radius:50%;width:36px;height:36px;padding:0;flex:none;font-size:20px}
+.item input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+.item .g{width:76px;flex:none}
+.item .pic{width:48px;height:48px;flex:none;margin:0;display:block;cursor:pointer}
+.pic i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#2e343a center/cover;font-style:normal;font-weight:700;color:var(--acc)}
+.done{text-decoration:line-through;color:var(--mute)}
+.weekhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.weekhead button{width:36px;height:36px;padding:0;border-radius:50%}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.week button{background:none;padding:6px 0;font-size:11px;color:var(--mute);border-radius:12px}
+.week b{display:grid;place-items:center;width:28px;height:28px;margin:4px auto 0;border-radius:50%;border:2px solid var(--line);color:var(--text);font-size:13px}
+.week .sel{border-color:var(--acc);background:#223a1f}.week .has b{border-color:var(--acc)}.week .over b{border-color:var(--bad)}
+.gauge{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center;text-align:center}.gauge b{display:block;font-size:18px}
+.arc{position:relative}.arc div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}.arc strong{font-size:34px}
+.meal .item:first-child{border-bottom:0;padding:0}
+.warn{background:#3a1b1d;border:1px solid var(--bad);color:#ffb9b9;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px}.stats b{display:block;font-size:19px}
+summary{cursor:pointer;font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cal button{padding:8px 0;line-height:1.2}.cal small{display:block;font-size:10px;font-weight:400;opacity:.7}
+.cal .sel{background:var(--acc);color:#0c1a09}.cal .now{border-color:var(--acc)}.cal .over{color:var(--bad)}
+.bmi{display:flex;height:9px;border-radius:5px;overflow:hidden;margin:12px 0 4px}.mark{width:3px;height:17px;background:#fff;border-radius:2px;margin-bottom:-26px;position:relative;top:-1px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#17191c;border-top:1px solid var(--line);padding:7px 2px calc(7px + env(safe-area-inset-bottom))}
+nav button{background:none;color:var(--mute);font-size:11px;padding:2px 0;font-weight:500}
+nav svg{display:block;width:22px;height:22px;margin:0 auto 2px}
+nav .on{color:var(--acc)}
+svg{width:100%;height:auto}
+
+/* yangi dizayn */
+:root{--bg:#0d0f10;--card:#1a1d1f;--line:#2a2f33;--acc:#63c74d;--water:#1fb6f0}
+body{font-family:Manrope,Inter,Roboto,system-ui,sans-serif;padding-top:calc(16px + env(safe-area-inset-top))}
+h1{font-size:26px;font-weight:800;letter-spacing:-.02em}h2{font-weight:700}
+.card{border-radius:20px}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.main{color:#fff;background:linear-gradient(#6fd257,#52b53f)}
+.week{gap:5px}.week button{background:#22262a;border-radius:14px;padding:8px 0}
+.week b{border-style:dashed}.week .has b,.week .over b{border-style:solid}
+.week .sel{background:#1f3a1b;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.hero{padding:20px 12px 14px}.gauge{grid-template-columns:1fr 200px 1fr}.arc strong{font-size:42px;font-weight:800;letter-spacing:-.03em}
+.meal{padding:12px 14px}.meal .pic i,.meal .pic{width:58px;height:58px}.meal .pic i{border-radius:16px}
+.item .main{width:40px;height:40px;border-radius:13px}
+.item .pic i,.item .pic{width:56px;height:56px}.pic i{border-radius:16px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tiles button,.banner{position:relative;overflow:hidden;padding:0;height:112px;border:0;border-radius:20px;background:#22262a}
+.banner{height:148px;margin-bottom:12px}
+.cover{position:absolute;inset:0;background:#22262a center/cover}
+.tiles span,.banner span{position:absolute;inset:auto 0 0;padding:28px 14px 12px;text-align:left;font-weight:800;font-size:17px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.stats b{font-size:24px}.cal button{border-radius:14px}
+nav{background:#141618;border-radius:22px 22px 0 0}nav button{border-radius:14px;padding:5px 0}nav .on{background:#1f3a1b}
+.bmi{height:12px;gap:2px}
+.water{display:flex;align-items:center;gap:16px}.drop{width:76px;height:76px;flex:none;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font-weight:800}
+.water .row button{flex:1}.water .add{background:var(--water);color:#04141c}
+.recipe{padding:0;overflow:hidden}.recipe .banner{margin:0;border-radius:0}.recipe>div:last-child{padding:14px}.recipe li{margin-left:18px}.recipe details{margin:8px 0}
+nav button{font-size:10px}
+.pic i,.cover{display:grid;place-items:center;color:var(--acc);background-color:#22262a}
+.pic i svg{width:26px;height:26px}.cover svg{width:44px;height:44px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const P=[["Sho‘r bodring",13],["Kashnich",13],["Bodring",14],["Salat bargi",16],["Pomidor soki",18],["Qo‘ziqorinlar (14–22)",22],["Yashil piyoz",20],["Rediska",20],["Sparja",21],["Oshqovoq",22],["Limon soki",22],["Tuzlangan karam",23],["Pomidor",24],["Baqlajon",24],["Kabachki",24],["Dengiz karami",25],["Shirin bulg‘or",26],["Tarvuz",27],["Klyukva",28],["Yog‘siz prostokvasha",30],["Yog‘siz sut",32],["Sholg‘om",32],["Brokkoli",34],["Limon",34],["Greypfrut",35],["Sabzi",35],["Qovun",35],["Mandarin",38],["Yashil no‘xat",40],["Ukrop",40],["Apelsin",44],["O‘rik",44],["Shaftoli",45],["Malina",46],["Nok",47],["Olma",47],["Kivi",47]];
+const ICONS="Pickled cucumber|Coriander|Cucumber|Lettuce|Tomato juice|Edible mushroom|Scallion|Radish|Asparagus|Pumpkin|Lemon juice|Sauerkraut|Tomato|Eggplant|Zucchini|Laminaria|Bell pepper|Watermelon|Cranberry|Soured milk|Skimmed milk|Turnip|Broccoli|Lemon|Grapefruit|Carrot|Cantaloupe|Mandarin orange|Pea|Dill|Orange (fruit)|Apricot|Peach|Raspberry|Pear|Apple|Kiwifruit".split("|");
+const KEY="fit30";
+/* MET: 2024 Adult Compendium of Physical Activities (pacompendium.com) */
+const SP=[["Walking","Sayr (sekin)",2.8],["Walking","Yurish (o‘rtacha, 4,5–5,5 km/soat)",3.8],["Power walking","Tez yurish (5,6–6,3 km/soat)",4.8],["Jogging","Yengil yugurish",7.5],["Running","Yugurish (8 km/soat)",8.5],["Running","Yugurish (10 km/soat)",9.3],["Sprint (running)","Yugurish (12 km/soat)",11.8],["Dumbbell","Gantel / trenajyor (o‘rtacha)",3.5],["Weight training","Og‘ir vazn ko‘tarish",6],["Squat (exercise)","O‘tirib-turish (squat)",5],["Exercise","Uy mashqlari (yengil-o‘rtacha)",3],["Push-up","Otjimaniye, turnik, burpi (shiddatli)",7.5],["Plank (exercise)","Planka, press (yengil)",2.8],["Jump rope","Arg‘amchi sakrash",11],["Cycling","Velosiped (sayr)",4],["Road cycling","Velosiped (o‘rtacha)",7],["Stationary bicycle","Velotrenajyor",6.8],["Human swimming","Suzish (sekin)",5.8],["Stairs","Zinadan chiqish",6.8],["Aerobic exercise","Aerobika",7.3],["Yoga","Yoga",2.3],["Volleyball","Voleybol",4],["Basketball","Basketbol",7.5],["Table tennis","Stol tennisi",4]];
+const MEALS=["Nonushta","Tushlik","Kechki ovqat","Tamaddi"];
+const hour=new Date().getHours();
+let meal=MEALS[hour>=4&&hour<11?0:hour>=11&&hour<16?1:hour>=17&&hour<22?2:3];
+const burnOf=(met,min)=>Math.round((met-1)*S.profile.weight*min/60);
+const mealSelect=()=>`<select id="meal" aria-label="Ovqat vaqti">${MEALS.map(m=>`<option ${m===meal?"selected":""}>${m}</option>`).join("")}</select>`;
+let S={profile:null,start:null,days:{},weights:{},custom:[],photos:{},goal:null};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
+const snap=()=>JSON.stringify({...S,photos:{},ts:0});
+let saved=snap(),timer,slot=0,syncNote="Faqat shu qurilmada saqlanmoqda. Sinxronlash Telegram ichida ishlaydi.";
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!cloud)alert("Ma'lumot saqlanmadi: brauzer xotirasi yopiq.")}};
+const wa=window.Telegram&&Telegram.WebApp;
+const cloud=wa&&wa.initData&&wa.isVersionAtLeast("6.9")?wa.CloudStorage:null;
+function save(){const now=snap();if(now===saved)return store();saved=now;S.ts=Date.now();store();if(cloud){clearTimeout(timer);timer=setTimeout(push,800)}}
+function push(){
+  clearTimeout(timer);timer=null;
+  const txt=JSON.stringify({...S,photos:{}}),parts=txt.match(/[\s\S]{1,4000}/g),ts=S.ts;
+  slot=1-slot;const p="s"+slot+"_";let left=parts.length,bad=false;
+  parts.forEach((v,i)=>cloud.setItem(p+i,v,err=>{if(err)bad=true;if(--left)return;
+    if(bad){syncNote="Sinxronlashda xato. Internetni tekshiring.";return}
+    cloud.setItem("meta",JSON.stringify({ts,n:parts.length,slot}),e=>{syncNote=e?"Sinxronlashda xato.":"Telegram orqali sinxronlandi."})}));
+}
+function pull(done){
+  cloud.getItem("meta",(err,m)=>{
+    if(err){syncNote="Sinxronlashda xato.";return done()}
+    if(!m){if(S.profile)push();return done()}
+    try{m=JSON.parse(m)}catch(e){return done()}
+    slot=m.slot;
+    if(m.ts<=(S.ts||0)){if(m.ts<S.ts)push();else syncNote="Telegram orqali sinxronlandi.";return done()}
+    const keys=[...Array(m.n)].map((_,i)=>"s"+m.slot+"_"+i);
+    cloud.getItems(keys,(e,v)=>{if(!e)try{const d=JSON.parse(keys.map(k=>v[k]).join(""));S={...d,photos:S.photos};saved=snap();store();syncNote="Telegram orqali sinxronlandi."}catch(x){}done()});
+  });
+}
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>iso(new Date());
+const add=(s,n)=>{const d=new Date(s+"T12:00");d.setDate(d.getDate()+n);return iso(d)};
+const nice=s=>s.split("-").reverse().join(".");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const day=d=>S.days[d]||(S.days[d]={food:[],sport:[],tasks:[],limit:null});
+const peek=d=>S.days[d]||{food:[],sport:[],tasks:[],limit:null};
+const sum=a=>a.reduce((t,x)=>t+x.kcal,0);
+const $=id=>document.getElementById(id);
+const num=id=>parseFloat($(id).value.replace(",","."));
+let tab="today",date=today(),query="";
+
+function calc(p){
+  const bmr=10*p.weight+6.25*p.height-5*p.age+(p.sex==="m"?5:-161);
+  const tdee=bmr*p.activity;
+  const bmi=p.weight/(p.height/100)**2;
+  const cut=(p.age<18||bmi<18.5)?0:p.cut;
+  const floor=p.sex==="m"?1500:1200;
+  const target=cut?Math.max(tdee*(1-cut),Math.min(floor,tdee)):tdee;
+  return{bmr:Math.round(bmr),tdee:Math.round(tdee),target:Math.round(target),bmi,blocked:p.cut&&!cut};
+}
+const limitOf=d=>peek(d).limit||calc(S.profile).target;
+const remain=d=>limitOf(d)-sum(peek(d).food)+sum(peek(d).sport);
+
+const list=(arr,kind)=>arr.length?arr.map((x,i)=>`<div class="item"><span>${esc(x.name)}</span><b>${kind==="sport"?"−":""}${x.kcal} kkal</b><button data-del="${kind}" data-i="${i}" aria-label="O‘chirish">✕</button></div>`).join(""):`<p class="mute">Hali yozuv yo‘q</p>`;
+
+let storageOk=true;
+try{localStorage.setItem(KEY+"t","1");localStorage.removeItem(KEY+"t")}catch(e){storageOk=false}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function week(){
+  const rows=[...Array(7)].map((_,i)=>{const d=add(today(),i-6),x=peek(d);return{d,e:sum(x.food),s:sum(x.sport),over:x.food.length&&remain(d)<0}});
+  const max=Math.max(1,...rows.map(r=>Math.max(r.e,r.s)));
+  const bar=(x,v,c)=>`<rect x="${x}" y="${120-v/max*100}" width="15" height="${v/max*100}" rx="3" fill="${c}"/>${v?`<text x="${x+7.5}" y="${115-v/max*100}" fill="#8b93a1" font-size="8" text-anchor="middle">${v}</text>`:""}`;
+  const used=rows.filter(r=>r.e);
+  return `<div class="card"><h2>Haftalik hisobot</h2><svg viewBox="0 0 320 138">${rows.map((r,i)=>bar(i*45+7,r.e,r.over?"#ff5c5c":"#5cc24a")+bar(i*45+24,r.s,"#4db8ff")+`<text x="${i*45+23}" y="134" fill="#8b93a1" font-size="9" text-anchor="middle">${nice(r.d).slice(0,5)}</text>`).join("")}</svg>
+  <p class="mute">Yashil: yeyilgan (qizil: me’yordan oshgan). Ko‘k: sport.</p>
+  <p>O‘rtacha yeyilgan: <b>${used.length?Math.round(used.reduce((t,r)=>t+r.e,0)/used.length):0} kkal</b><br>Haftada sport: <b>${rows.reduce((t,r)=>t+r.s,0)} kkal</b></p></div>`;
+}
+function goalCard(start,now){
+  let text="Maqsad vaznni kiriting.";
+  if(S.goal){const left=+(now-S.goal).toFixed(1),pct=start>S.goal?Math.max(0,Math.min(100,(start-now)/(start-S.goal)*100)):left<=0?100:0;
+    text=(left<=0?"Maqsadga yetdingiz!":`Maqsadgacha <b>${left} kg</b> qoldi.`)+`<div style="height:10px;border-radius:5px;background:var(--line);margin-top:8px"><div style="height:10px;border-radius:5px;background:var(--acc);width:${pct}%"></div></div>`}
+  return `<div class="card"><h2>Maqsad${S.goal?": "+S.goal+" kg":""}</h2><p>${text}</p><div class="row"><input id="goal" inputmode="decimal" placeholder="Maqsad vazn, kg"><button class="main" data-act="goal">Saqlash</button></div></div>`;
+}
+const IMGKEY=KEY+"img2",MEALPIC=["Oatmeal","Soup","Salad","Fruit"];
+let IMG={};try{IMG=JSON.parse(localStorage.getItem(IMGKEY)||"{}")}catch(e){}
+const cover=(w,label)=>`<i class="cover" data-w="${w}" data-own=""></i><span>${label}</span>`;
+/* nomi, ovqat vaqti, kkal (1 porsiya, taxminiy), daqiqa, rasm, masalliqlar, tayyorlash */
+const R=[
+["Suli bo‘tqasi olma bilan","Nonushta",200,10,"Porridge",["Suli yormasi 40 g","Olma 100 g","Suv 200 ml"],"Sulini suvda 5 daqiqa qaynating, ustiga to‘g‘ralgan olma soling."],
+["Pomidorli omlet","Nonushta",200,10,"Omelette",["Tuxum 2 dona","Pomidor 80 g","Yog‘ 3 g","Ko‘k piyoz"],"Tuxumni ko‘pirtiring, pomidor bilan qopqoq ostida pishiring."],
+["Tovuqli sabzavot sho‘rva","Tushlik",180,35,"Chicken soup",["Tovuq ko‘kragi 80 g","Kartoshka 80 g","Sabzi 50 g","Piyoz 30 g"],"Tovuqni 20 daqiqa qaynating, sabzavot solib yana 15 daqiqa pishiring."],
+["Grechka va tovuq","Tushlik",300,30,"Buckwheat",["Grechka (quruq) 50 g","Tovuq ko‘kragi 100 g","Bodring 100 g"],"Grechkani va tovuqni alohida pishiring, bodring bilan torting."],
+["Yangi sabzavot salati","Kechki ovqat",110,10,"Salad",["Bodring 150 g","Pomidor 150 g","Salat bargi 50 g","Zaytun yog‘i 5 g","Limon"],"Hammasini to‘g‘rab, yog‘ va limon bilan aralashtiring."],
+["Mevali yogurt","Tamaddi",140,5,"Yogurt",["Yog‘siz yogurt 150 g","Malina 80 g","Kivi 70 g"],"Mevalarni yogurt ustiga soling."]];
+const waterGoal=()=>Math.round(S.profile.weight*30/100)*100;
+function waterCard(){const v=peek(date).water||0,g=waterGoal(),p=Math.min(100,Math.round(v/g*100));
+  return `<div class="card water"><div class="drop" style="background:linear-gradient(to top,#1fb6f0 ${p}%,transparent ${p}%)">${p}%</div><div style="flex:1"><h2 style="margin:0">Suv</h2><span class="mute">${v} / ${g} ml</span><div class="row"><button data-water="-200" aria-label="200 ml kamaytirish">−</button><button class="add" data-water="200">+200 ml</button><button class="add" data-water="500">+500 ml</button></div></div></div>`}
+const B={"Oatmeal": "https://unsplash.com/photos/5gTixp6KwtI/download?force=true&w=700", "Porridge": "https://unsplash.com/photos/5gTixp6KwtI/download?force=true&w=700", "Omelette": "https://unsplash.com/photos/Fsdb3WNK84s/download?force=true&w=700", "Soup": "https://unsplash.com/photos/OPeL-54iYOU/download?force=true&w=700", "Chicken soup": "https://unsplash.com/photos/OPeL-54iYOU/download?force=true&w=700", "Salad": "https://unsplash.com/photos/uA6SsagmA5A/download?force=true&w=700", "Yogurt": "https://unsplash.com/photos/efJu9SKIjLA/download?force=true&w=700", "Fruit": "https://unsplash.com/photos/efJu9SKIjLA/download?force=true&w=700", "Fruit salad": "https://unsplash.com/photos/efJu9SKIjLA/download?force=true&w=700", "Vegetable": "https://unsplash.com/photos/82gzBb9Skbo/download?force=true&w=700"};
+const pic=(title,name,own)=>`<i data-w="${esc(title||"")}" data-own="${esc(own||"")}">${svgIcon(SP.some(x=>x[0]===title)?"sport":"products")}</i>`;
+function paint(){document.querySelectorAll("i[data-w]").forEach(el=>{const u=el.dataset.own||B[el.dataset.w];if(!u)return;
+  const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${u}")`;el.innerHTML=""};im.src=u})}
+const ICON={recipes:'<path d="M7 14a4 4 0 112-7.5 3.5 3.5 0 016 0A4 4 0 1117 14v6H7zM7 17h10"/>',today:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',products:'<path d="M5 3v7a3 3 0 006 0V3M8 3v18M17 3c-3 3-3 9 0 10v8"/>',sport:'<path d="M3 9v6M6 6v12M6 12h12M18 6v12M21 9v6"/>',calendar:'<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',weight:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',profile:'<path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-8 15-8 16 0"/>'};
+const svgIcon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const MONTHS="Yanvar Fevral Mart Aprel May Iyun Iyul Avgust Sentabr Oktabr Noyabr Dekabr".split(" ");
+function weekStrip(){
+  const d0=new Date(date+"T12:00"),mon=add(date,-((d0.getDay()+6)%7));
+  return `<div class="card"><div class="weekhead"><h2 style="margin:0">${MONTHS[d0.getMonth()]} ${d0.getFullYear()}</h2><div class="row" style="margin:0"><button data-act="prev" aria-label="Oldingi hafta">‹</button><button data-act="next" aria-label="Keyingi hafta">›</button></div></div>
+  <div class="week">${["Du","Se","Ch","Pa","Ju","Sh","Ya"].map((n,i)=>{const d=add(mon,i),f=peek(d).food.length;return `<button class="${d===date?"sel":""} ${f?(remain(d)<0?"over":"has"):""}" data-day="${d}">${n}<b>${+d.slice(8)}</b></button>`}).join("")}</div></div>`;
+}
+function bmiCard(){
+  const v=calc(S.profile).bmi,pos=Math.max(0,Math.min(100,(v-15)/25*100));
+  return `<div class="card"><h2>Tana vazni indeksi (BMI)</h2><b style="font-size:26px">${v.toFixed(1)}</b> <span class="mute">${v<18.5?"Kam vazn":v<25?"Me’yorda":v<30?"Ortiqcha vazn":"Semizlik"}</span>
+  <div class="mark" style="left:${pos}%"></div><div class="bmi"><span style="width:14%;background:#4db8ff"></span><span style="width:26%;background:var(--acc)"></span><span style="width:20%;background:#ffd23f"></span><span style="width:40%;background:var(--bad)"></span></div></div>`;
+}
+const views={
+today(){
+  const d=peek(date),lim=limitOf(date),r=remain(date),eaten=sum(d.food),burn=sum(d.sport),pct=Math.min(100,eaten/(lim+burn)*100);
+  const arc="M30 150 A80 80 0 1 1 160 150";
+  return `<h1>Fit 30</h1>${weekStrip()}
+  ${date!==today()?`<div class="card"><button data-act="today">Bugunga qaytish</button></div>`:""}
+  ${r<0?`<div class="card warn" role="alert">Diqqat! Kunlik me’yordan ${-r} kkal oshib ketdingiz.</div>`:""}
+  <div class="card hero"><div class="gauge"><div><b>${eaten}</b><span class="mute">Yeyildi</span></div>
+  <div class="arc"><svg viewBox="0 0 190 170" fill="none" stroke-width="13" stroke-linecap="round"><path d="${arc}" stroke="var(--line)"/><path d="${arc}" pathLength="100" stroke-dasharray="${pct} 200" stroke="${r<0?"var(--bad)":pct?"var(--acc)":"none"}"/></svg><div><strong style="${r<0?"color:var(--bad)":""}">${r}</strong><span class="mute">kkal qoldi</span></div></div>
+  <div><b style="color:var(--sport)">${burn}</b><span class="mute">Sport</span></div></div>
+  <p class="mute" style="text-align:center">Kunlik me’yor: ${lim} kkal. Sof kaloriya: ${eaten-burn} kkal</p></div>
+  <div class="tiles"><button data-tab="products">${cover("Fruit salad","Mahsulotlar")}</button><button data-tab="sport">${cover("Running","Mashqlar")}</button></div>
+  ${waterCard()}
+  <h2>Ovqatlanish</h2>${MEALS.map((m,n)=>{const rows=d.food.map((x,i)=>[x,i]).filter(([x])=>(x.meal||"Tamaddi")===m);
+    return `<div class="card meal"><div class="item"><span class="pic">${pic(MEALPIC[n],m)}</span><span><b>${m}</b><br><small class="mute">${sum(rows.map(x=>x[0]))} kkal</small></span><button class="main" data-meal="${m}" aria-label="${m} qo‘shish">+</button></div>${rows.map(([x,i])=>`<div class="item"><span>${esc(x.name)}</span><b>${x.kcal} kkal</b><button data-del="food" data-i="${i}" aria-label="O‘chirish">✕</button></div>`).join("")}</div>`}).join("")}
+  <details class="card"><summary>Kaloriyani qo‘lda yozish</summary><div class="row">${mealSelect()}</div>
+  <div class="row"><input id="fn" placeholder="Nomi"><input id="fk" inputmode="numeric" placeholder="kkal"><button class="main" data-act="food">+</button></div></details>
+  <div class="card"><button data-act="repeat">Kechagi ovqatni takrorlash</button></div>
+  <div class="card"><h2>Sport</h2>${list(d.sport,"sport")}<div class="row"><button class="main" data-act="gosport" style="flex:1">Mashq qo‘shish</button></div></div>`;
+},
+sport(){
+  return `<h1>Sport</h1><div class="banner">${cover("Running","Bugun harakat qiling")}</div><p class="mute">Daqiqani yozib + ni bosing. ${date===today()?"Bugunga":nice(date)+" kuniga"} qo‘shiladi. Hisob vazningizga (${S.profile.weight} kg) qarab: (MET − 1) × vazn × soat.</p>
+  <div class="card" style="margin-top:10px">${SP.map((x,i)=>`<div class="item"><span class="pic">${pic(x[0],x[1])}</span><span>${x[1]}<br><small class="mute">30 daqiqa ≈ ${burnOf(x[2],30)} kkal</small><br><b></b></span><input class="g" data-met="${x[2]}" inputmode="decimal" placeholder="daq." aria-label="daqiqa"><button class="main" data-ex="${i}">+</button></div>`).join("")}</div>
+  <div class="card"><h2>Boshqa mashq</h2><div class="row"><input id="sn" placeholder="Mashq"><input id="sk" inputmode="numeric" placeholder="kkal"><button class="main" data-act="sport">+</button></div></div>`;
+},
+recipes(){
+  return `<h1>Retseptlar</h1><p class="mute">Kaloriya 1 porsiya uchun, taxminiy.</p>`+R.map((r,i)=>`<article class="card recipe" style="margin-top:12px"><div class="banner">${cover(r[4],r[0])}</div><div><span class="mute">${r[1]}, ${r[3]} daqiqa, ${r[2]} kkal</span><details><summary>Tayyorlash</summary><ul>${r[5].map(x=>`<li>${x}</li>`).join("")}</ul><p>${r[6]}</p></details><button class="main" data-cook="${i}">${date===today()?"Bugunga":nice(date)+" kuniga"} qo‘shish</button></div></article>`).join("");
+},
+products(){
+  return `<h1>Mahsulotlar</h1><div class="banner">${cover("Vegetable","Kam kaloriyali tanlov")}</div><p class="mute">100 grammdagi kaloriya. Grammni yozib + ni bosing. ${date===today()?"Bugunga":nice(date)+" kuniga"} qo‘shiladi.</p>
+  <div class="row">${mealSelect()}</div>
+  <div class="card" style="margin-top:10px"><input id="q" placeholder="Qidirish" value="${esc(query)}"><div id="plist">${plist()}</div></div>
+  <div class="card"><h2>Yangi mahsulot</h2><div class="row"><input id="pn" placeholder="Nomi"><input id="pk" inputmode="decimal" placeholder="kkal/100g"><button class="main" data-act="product">+</button></div></div>`;
+},
+calendar(){
+  const cells=[...Array(30)].map((_,i)=>{const d=add(S.start,i),x=peek(d),cl=[d===date?"sel":"",d===today()?"now":"",x.food.length&&remain(d)<0?"over":""].join(" ");
+    const all=x.tasks.length&&x.tasks.every(t=>t.done);
+    return `<button class="${cl}" data-day="${d}">${i+1}${all?" ✓":""}<small>${nice(d).slice(0,5)}</small></button>`}).join("");
+  const t=peek(date).tasks;
+  return `<h1>30 kunlik reja</h1><div class="card"><div class="cal">${cells}</div></div>
+  <div class="card"><h2>Vazifalar: ${nice(date)}</h2>${t.length?t.map((x,i)=>`<div class="item"><input type="checkbox" data-check="${i}" ${x.done?"checked":""}><span class="${x.done?"done":""}">${esc(x.name)}</span><button data-del="tasks" data-i="${i}" aria-label="O‘chirish">✕</button></div>`).join(""):`<p class="mute">Vazifa yo‘q</p>`}
+  <div class="row"><input id="tn" placeholder="Yangi vazifa"><button class="main" data-act="task">+</button></div>
+  <div class="row"><button data-act="open" style="flex:1">Shu kunning kaloriyasi</button></div></div>`;
+},
+weight(){
+  const w=Object.entries(S.weights).sort(),first=w[0][1],last=w[w.length-1][1],diff=+(first-last).toFixed(1);
+  const vals=w.map(x=>x[1]),mn=Math.min(...vals),mx=Math.max(...vals),span=mx-mn||1;
+  const pts=w.map((x,i)=>[w.length>1?10+i*300/(w.length-1):160,110-(x[1]-mn)/span*90]);
+  const end=add(S.start,29),logged=Object.keys(S.days).filter(d=>d>=S.start&&d<=end&&S.days[d].food.length);
+  const ok=logged.filter(d=>remain(d)>=0).length;
+  const tasks=Object.keys(S.days).filter(d=>d>=S.start&&d<=end).flatMap(d=>S.days[d].tasks);
+  return `<h1>Natija</h1>${bmiCard()}
+  <div class="card stats"><div><b>${first}</b><span class="mute">Boshida, kg</span></div><div><b>${last}</b><span class="mute">Hozir, kg</span></div><div><b style="color:${diff<0?"var(--bad)":"var(--acc)"}">${Math.abs(diff)}</b><span class="mute">${diff<0?"Qo‘shildi":"Ozdingiz"}, kg</span></div></div>
+  ${goalCard(first,last)}
+  ${week()}
+  ${today()>=end?`<div class="card">30 kunlik reja yakunlandi. Oxirgi vazningizni kiritib, natijani ko‘ring.</div>`:""}
+  <div class="card"><h2>Vazn grafigi</h2><svg viewBox="0 0 320 130"><polygon fill="#63c74d" opacity=".18" points="${pts[0][0]},125 ${pts.join(" ")} ${pts[pts.length-1][0]},125"/><polyline fill="none" stroke="#5cc24a" stroke-width="3" points="${pts.join(" ")}"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#5cc24a"/>`).join("")}</svg>
+  <div class="row"><input id="w" inputmode="decimal" placeholder="Bugungi vazn, kg"><button class="main" data-act="weight">Saqlash</button></div></div>
+  <div class="card"><h2>30 kunlik hisobot</h2><p>Me’yor ichida: <b>${ok}</b> / ${logged.length} kun</p><p>Bajarilgan vazifalar: <b>${tasks.filter(t=>t.done).length}</b> / ${tasks.length}</p></div>
+  <div class="card">${w.slice().reverse().map(x=>`<div class="item"><span>${nice(x[0])}</span><b>${x[1]} kg</b></div>`).join("")}</div>`;
+},
+profile(){
+  const p=S.profile||{sex:"m",age:"",height:"",weight:"",activity:1.2,cut:.15};
+  const c=S.profile?calc(p):null;
+  const opt=(v,t,cur)=>`<option value="${v}" ${v==cur?"selected":""}>${t}</option>`;
+  return `<h1>${S.profile?"Profil":"Keling, tanishamiz"}</h1><div class="card">
+  <label>Jins</label><select id="sex">${opt("m","Erkak",p.sex)}${opt("f","Ayol",p.sex)}</select>
+  <label>Yosh</label><input id="age" inputmode="numeric" value="${p.age}">
+  <label>Bo‘y (sm)</label><input id="height" inputmode="numeric" value="${p.height}">
+  <label>Vazn (kg)</label><input id="weight" inputmode="decimal" value="${p.weight}">
+  <label>Kundalik faollik (sportsiz, sport alohida qo‘shiladi)</label><select id="activity">${opt(1.2,"Kam harakat (o‘tirib ishlash)",p.activity)}${opt(1.375,"O‘rtacha (ko‘p yurish)",p.activity)}${opt(1.55,"Og‘ir jismoniy ish",p.activity)}</select>
+  <label>Maqsad</label><select id="cut">${opt(.15,"Ozish (−15%)",p.cut)}${opt(.2,"Tezroq ozish (−20%)",p.cut)}${opt(0,"Vaznni saqlash",p.cut)}</select>
+  <div class="row"><button class="main" data-act="profile" style="flex:1">Hisoblash va saqlash</button></div></div>
+  ${c?`<div class="card stats"><div><b>${c.bmr}</b><span class="mute">BM</span></div><div><b>${c.tdee}</b><span class="mute">Sarf</span></div><div><b style="color:var(--acc)">${c.target}</b><span class="mute">Me’yor</span></div></div>
+  ${c.blocked?`<div class="card warn">18 yoshdan kichiklar yoki vazni kam (BMI 18,5 dan past) kishilar uchun kaloriya kamaytirilmaydi. Shifokor bilan maslahatlashing.</div>`:""}
+  <div class="card"><h2>Sinxronlash</h2><p class="mute">${syncNote}</p></div>
+  <div class="card"><h2>Zaxira nusxa</h2><div class="row"><button data-act="export" style="flex:1">Nusxa olish</button><button data-act="import" style="flex:1">Tiklash</button></div><div class="row"><button data-act="restart" style="flex:1">Yangi 30 kunlik reja boshlash</button></div></div>`:""}`;
+}};
+
+function plist(){
+  const all=[...S.custom,...P].filter(p=>p[0].toLowerCase().replace(/[‘’ʻ']/g,"").includes(query.toLowerCase().replace(/[‘’ʻ']/g,"")));
+  return all.map(p=>{const n=esc(p[0]),img=(S.photos||{})[p[0]];return `<div class="item"><label class="pic" title="Rasm qo‘yish">${pic(ICONS[P.indexOf(p)],p[0],img)}<input type="file" accept="image/*" data-photo="${n}" hidden></label><span>${n}<br><small class="mute">100 g = ${p[1]} kkal</small><br><b></b></span><input class="g" data-k="${p[1]}" inputmode="decimal" placeholder="gramm" aria-label="gramm"><button class="main" data-eat="${p[1]}" data-name="${n}">+</button></div>`}).join("")||`<p class="mute">Topilmadi</p>`;
+}
+function render(){
+  if(!S.profile)tab="profile";
+  $("app").innerHTML=(storageOk?"":`<div class="card warn">Bu yerda ma’lumot saqlanmaydi. Ilovani https havola yoki Telegram orqali oching.</div>`)+views[tab]();
+  $("nav").innerHTML=S.profile?[["today","Bugun"],["products","Ovqat"],["recipes","Retsept"],["sport","Sport"],["calendar","Reja"],["weight","Natija"],["profile","Profil"]].map(n=>`<button class="${tab===n[0]?"on":""}" data-tab="${n[0]}">${svgIcon(n[0])}${n[1]}</button>`).join(""):"";
+  paint();
+}
+function logFood(name,kcal){
+  day(date).limit=limitOf(date);day(date).food.push({name,kcal,meal});save();
+  const r=remain(date);
+  if(r<0)alert("Me’yordan "+(-r)+" kkal oshib ketdingiz!");
+}
+const acts={
+  food(){const k=Math.round(num("fk"));if(!(k>0))return alert("Kaloriyani kiriting");logFood($("fn").value.trim()||"Ovqat",k)},
+  sport(){const k=Math.round(num("sk"));if(!(k>0))return alert("Yoqilgan kaloriyani kiriting");day(date).sport.push({name:$("sn").value.trim()||"Mashq",kcal:k})},
+  repeat(){
+    const prev=peek(add(date,-1)).food;
+    if(!prev.length)return alert("Oldingi kunda ovqat yozilmagan");
+    if(peek(date).food.length&&!confirm("Bu kunda ovqat bor. Oldingi kunnikini ham qo‘shaymi?"))return;
+    day(date).limit=limitOf(date);day(date).food.push(...prev.map(x=>({...x})));save();
+    if(remain(date)<0)alert("Me’yordan "+(-remain(date))+" kkal oshib ketdingiz!");
+  },
+  goal(){
+    const g=num("goal"),min=Math.ceil(18.5*(S.profile.height/100)**2*10)/10;
+    if(!(g>25&&g<350))return alert("Vaznni to‘g‘ri kiriting");
+    if(g<min)return alert("Bo‘yingiz uchun sog‘lom vaznning quyi chegarasi "+min+" kg. Undan past maqsad qo‘yilmaydi.");
+    S.goal=g;
+  },
+  task(){const n=$("tn").value.trim();if(n)day(date).tasks.push({name:n,done:false})},
+  product(){const n=$("pn").value.trim(),k=num("pk");if(!n||!(k>=0))return alert("Nomi va kaloriyasini kiriting");S.custom.unshift([n,k])},
+  weight(){const w=num("w");if(!(w>25&&w<350))return alert("Vaznni to‘g‘ri kiriting");S.weights[today()]=w;S.profile.weight=w;day(today()).limit=calc(S.profile).target},
+  profile(){
+    const p={sex:$("sex").value,age:num("age"),height:num("height"),weight:num("weight"),activity:+$("activity").value,cut:+$("cut").value};
+    if(!(p.age>=10&&p.age<=100&&p.height>=100&&p.height<=230&&p.weight>25&&p.weight<350))return alert("Yosh, bo‘y va vaznni to‘g‘ri kiriting");
+    const first=!S.profile;S.profile=p;S.start=S.start||today();S.weights[today()]=p.weight;
+    if(S.days[today()])S.days[today()].limit=calc(p).target;
+    if(first)tab="today";
+  },
+  prev(){date=add(date,-7)},next(){date=add(date,7)},gosport(){tab="sport"},open(){tab="today"},today(){date=today()},
+  restart(){if(confirm("Yangi reja bugundan boshlansinmi? Vazn tarixi ham yangidan boshlanadi.")){S.start=date=today();S.weights={[today()]:S.profile.weight}}},
+  export(){prompt("Matnni nusxalab saqlab qo‘ying:",JSON.stringify({...S,photos:{}}))},
+  import(){const t=prompt("Saqlangan matnni qo‘ying:");if(!t)return;try{const d=JSON.parse(t);if(!d.profile||!d.days||!d.weights)throw 0;S={...d,photos:S.photos}}catch(e){alert("Matn noto‘g‘ri")}}
+};
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;const x=t.dataset;
+  if(x.tab){tab=x.tab;if(tab==="today")date=today()}
+  else if(x.day)date=x.day;
+  else if(x.meal){meal=x.meal;tab="products"}
+  else if(x.water)day(date).water=Math.max(0,(day(date).water||0)+ +x.water);
+  else if(x.cook){const r=R[x.cook];meal=r[1];logFood(r[0],r[2])}
+  else if(x.del)day(date)[x.del].splice(+x.i,1);
+  else if(x.eat!==undefined){const g=parseFloat(t.previousElementSibling.value.replace(",","."));if(!(g>0))return alert("Grammni kiriting");const k=Math.round(x.eat*g/100);logFood(x.name+", "+g+" g",k);t.textContent="✓";return}
+  else if(x.ex!==undefined){const m=parseFloat(t.previousElementSibling.value.replace(",","."));if(!(m>0&&m<=600))return alert("Daqiqani kiriting");
+    const e=SP[x.ex];day(date).sport.push({name:e[1]+", "+m+" daq.",kcal:burnOf(e[2],m)});save();t.textContent="✓";return}
+  else if(x.act)acts[x.act]();
+  save();render();
+});
+document.addEventListener("change",e=>{if(e.target.id==="meal")meal=e.target.value});
+document.addEventListener("change",e=>{const i=e.target.dataset.check;if(i!==undefined){day(date).tasks[i].done=e.target.checked;save();render()}});
+document.addEventListener("change",e=>{
+  const el=e.target,f=el.files&&el.files[0];if(!el.dataset.photo||!f)return;
+  const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=96;const m=Math.min(img.width,img.height);
+    c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,96,96);
+    URL.revokeObjectURL(url);(S.photos||(S.photos={}))[el.dataset.photo]=c.toDataURL("image/jpeg",.7);save();$("plist").innerHTML=plist();paint()};
+  img.onerror=()=>alert("Rasm ochilmadi");img.src=url;
+});
+document.addEventListener("input",e=>{
+  if(e.target.dataset.met){const m=parseFloat(e.target.value.replace(",","."));e.target.parentElement.querySelector("span:not(.pic) b").textContent=m>0?"−"+burnOf(+e.target.dataset.met,m)+" kkal":"";return}
+  if(e.target.classList.contains("g")){const g=parseFloat(e.target.value.replace(",","."));e.target.parentElement.querySelector("span b").textContent=g>0?g+" g = "+Math.round(e.target.dataset.k*g/100)+" kkal":""}if(e.target.id==="q"){query=e.target.value;$("plist").innerHTML=plist();paint()}});
+const tg=window.Telegram&&Telegram.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor("#0d0f10");tg.setBackgroundColor("#0d0f10")}catch(e){}}
+if(cloud){
+  $("app").innerHTML=`<p class="mute">Yuklanmoqda…</p>`;
+  let shown=false;const show=()=>{shown=true;render()};
+  pull(show);setTimeout(()=>{if(!shown)show()},5000);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(timer)push()}else if(!timer)pull(render)});
+}else render();
+</script>
+</body>
+</html>
